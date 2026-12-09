@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\TrabalhoFinalLp3.Domain\TrabalhoFinalLp3.Domain.csproj" />
     <ProjectReference Include="..\TrabalhoFinalLp3.Application\TrabalhoFinalLp3.Application.csproj" />
+    <ProjectReference Include="..\TrabalhoFinalLp3.Infrastructure\TrabalhoFinalLp3.Infrastructure.csproj" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
     <PackageReference Include="MSTest" Version="4.5.3" />
   </ItemGroup>
