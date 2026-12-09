@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using System.IO;
 using TrabalhoFinalLp3.Domain;
 using TrabalhoFinalLp3.Application.Contracts.Repositories;
+using TrabalhoFinalLp3.Application.Errors;
 using TrabalhoFinalLp3.Application.UseCases;
 using TrabalhoFinalLp3.Infrastructure.Persistence;
 using TrabalhoFinalLp3.Infrastructure.Persistence.Repositories;
@@ -27,9 +28,9 @@ namespace TrabalhoFinalLp3
         private readonly ITypeChartRepository typeChartRepository;
         
 
-        private void btnbattle_Click(object sender, EventArgs e)
+        private async void btnbattle_Click(object sender, EventArgs e)
         {
-            bat.batalhar(this);
+            await RunUiActionAsync(() => bat.BatalharAsync(this));
         }
 
 
@@ -124,7 +125,7 @@ namespace TrabalhoFinalLp3
 
         private void btnOk2_Click(object sender, EventArgs e)
         {
-            send.enviador(this);
+            RunUiAction(() => send.enviador(this));
         }
 
         private void btnPokedexP1_Click(object sender, EventArgs e)
@@ -149,6 +150,11 @@ namespace TrabalhoFinalLp3
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            RunUiAction(() => LoadPokemonOptions());
+        }
+
+        private void LoadPokemonOptions()
+        {
             var pokemonOptions = new GetPokemonOptionsUseCase(pokemonRepository).Execute();
             if(pokemonOptions.Count<=1)
             {
@@ -169,7 +175,7 @@ namespace TrabalhoFinalLp3
             desc2P1.Text = "Descrição:";
             desc3P1.Text = "Descrição:";
             desc4P1.Text = "Descrição:";
-            send.MudandoPok(PokeBoxP1, Skill1P1, Skill2P1, Skill3P1, Skill4P1, MiniPok1);
+            RunUiAction(() => send.MudandoPok(PokeBoxP1, Skill1P1, Skill2P1, Skill3P1, Skill4P1, MiniPok1));
         }
 
 
@@ -179,47 +185,75 @@ namespace TrabalhoFinalLp3
             desc2P2.Text = "Descrição:";
             desc3P2.Text = "Descrição:";
             desc4P2.Text = "Descrição:";
-            send.MudandoPok(PokeBoxP2, Skill1P2, Skill2P2, Skill3P2, Skill4P2, MiniPok2);
+            RunUiAction(() => send.MudandoPok(PokeBoxP2, Skill1P2, Skill2P2, Skill3P2, Skill4P2, MiniPok2));
         }
 
         private void Skill1P1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            send.MudandoSkill(Skill1P1, desc1P1);
+            RunUiAction(() => send.MudandoSkill(Skill1P1, desc1P1));
         }
 
         private void Skill2P1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            send.MudandoSkill(Skill2P1, desc2P1);
+            RunUiAction(() => send.MudandoSkill(Skill2P1, desc2P1));
         }
 
         private void Skill3P1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            send.MudandoSkill(Skill3P1, desc3P1);
+            RunUiAction(() => send.MudandoSkill(Skill3P1, desc3P1));
         }
 
         private void Skill4P1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            send.MudandoSkill(Skill4P1, desc4P1);
+            RunUiAction(() => send.MudandoSkill(Skill4P1, desc4P1));
         }
 
         private void Skill1P2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            send.MudandoSkill(Skill1P2, desc1P2);
+            RunUiAction(() => send.MudandoSkill(Skill1P2, desc1P2));
         }
 
         private void Skill2P2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            send.MudandoSkill(Skill2P2, desc2P2);
+            RunUiAction(() => send.MudandoSkill(Skill2P2, desc2P2));
         }
 
         private void Skill3P2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            send.MudandoSkill(Skill3P2, desc3P2);
+            RunUiAction(() => send.MudandoSkill(Skill3P2, desc3P2));
         }
 
         private void Skill4P2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            send.MudandoSkill(Skill4P2, desc4P2);
+            RunUiAction(() => send.MudandoSkill(Skill4P2, desc4P2));
+        }
+
+        private void RunUiAction(Action action)
+        {
+            try { action(); }
+            catch (Exception exception) { PresentError(exception); }
+        }
+
+        private async Task RunUiActionAsync(Func<Task> action)
+        {
+            try { await action(); }
+            catch (Exception exception) { PresentError(exception); }
+        }
+
+        private void PresentError(Exception exception)
+        {
+            System.Diagnostics.Trace.TraceError(exception.ToString());
+            string message;
+            if (exception is DataAccessException)
+                message = "Não foi possível acessar os dados da aplicação. Verifique o banco de dados e tente novamente.";
+            else if (exception is EntityNotFoundException)
+                message = "Os dados selecionados não estão mais disponíveis. Atualize a seleção e tente novamente.";
+            else if (exception is InvalidTeamSelectionException)
+                message = exception.Message;
+            else
+                message = "Não foi possível concluir a ação. Consulte o registro de diagnóstico para mais detalhes.";
+
+            MessageBox.Show(this, message, "Falha na operação", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

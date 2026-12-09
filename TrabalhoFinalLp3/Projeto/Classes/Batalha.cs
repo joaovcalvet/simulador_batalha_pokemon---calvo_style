@@ -17,7 +17,7 @@ namespace TrabalhoFinalLp3
         {
         }
 
-        public async void batalhar(Form1 forms)
+        public async Task BatalharAsync(Form1 forms)
         {
             Random random = new Random();
             int rand = random.Next(1, 4);
