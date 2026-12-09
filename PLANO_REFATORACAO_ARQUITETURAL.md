@@ -164,3 +164,22 @@ Os nomes e a divisão final dos projetos podem ser ajustados durante a fase de p
 - Regras e casos de uso importantes possuem testes automatizados sem dependência de UI ou LocalDB.
 - Falhas de persistência e recursos não são ocultadas e recebem tratamento apropriado na aplicação.
 - Os fluxos, regras e resultados definidos como referência continuam preservados.
+
+## Registro da execução
+
+As fases foram realizadas na branch `codex/refatoracao-arquitetural-fases-finais`, com um commit por fase:
+
+| Fase | Commit | Resultado |
+|---|---|---|
+| 1 | `5558a4e` | Baseline de comportamento registrada. |
+| 2 | `077f7d4` | Projetos e referências em camadas adicionados à solução. |
+| 3 | `7437a55` | Estado e regras centrais extraídos para Domain. |
+| 4 | `69ff4e0` | Contratos de repositório definidos. |
+| 5 | `f116b53` | Persistência LocalDB e recursos movidos para Infrastructure. |
+| 6 | `924d4cf` | Casos de uso de consulta e preparação de batalha implementados e testados. |
+| 7 | `0b84912` | WinForms conectado aos casos de uso e repositórios. |
+| 8 | `4335e2f` | Erros tratados no limite da interface e tarefa de batalha aguardável. |
+| 9 | `e8d6b6b` | Acesso legado removido da interface e overview atualizado. |
+| 10 | Em andamento | 15 testes passaram. A compilação completa WinForms foi tentada, mas o MSBuild do .NET SDK encerrou com `MSB4803` porque `ResolveComReference` exige MSBuild do .NET Framework. A execução visual completa, com LocalDB e Windows Media Player COM, não pôde ser verificada neste ambiente. |
+
+O motor de turnos ainda coordena regras e apresentação em `Batalha` e `Var`; a separação final dessas responsabilidades permanece documentada no overview como evolução possível, sem alterar a mecânica nesta migração.
