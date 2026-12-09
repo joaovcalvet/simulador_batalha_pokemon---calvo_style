@@ -61,6 +61,22 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\TrabalhoFinalLp3.Application\TrabalhoFinalLp3.Application.csproj">
+      <Project>{63A1C7E6-CA66-484C-9994-A67F84C9133B}</Project>
+      <Name>TrabalhoFinalLp3.Application</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TrabalhoFinalLp3.Infrastructure\TrabalhoFinalLp3.Infrastructure.csproj">
+      <Project>{C040A502-68E0-4724-B0A0-04A165D0200D}</Project>
+      <Name>TrabalhoFinalLp3.Infrastructure</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3">
+      <PrivateAssets>All</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
     <Compile Include="Projeto\Classes\Batalha.cs" />
     <Compile Include="Projeto\Classes\DataBaseManager.cs" />
     <Compile Include="Projeto\Classes\Sender.cs" />
