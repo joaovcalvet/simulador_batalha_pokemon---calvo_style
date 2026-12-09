@@ -82,7 +82,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Projeto\Classes\Batalha.cs" />
-    <Compile Include="Projeto\Classes\DataBaseManager.cs" />
     <Compile Include="Projeto\Classes\Sender.cs" />
     <Compile Include="Projeto\Classes\Var.cs" />
     <Compile Include="Projeto\Forms\Form1.cs">

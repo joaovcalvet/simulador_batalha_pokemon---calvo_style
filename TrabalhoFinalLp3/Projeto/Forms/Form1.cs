@@ -15,6 +15,7 @@ using TrabalhoFinalLp3.Application.Errors;
 using TrabalhoFinalLp3.Application.UseCases;
 using TrabalhoFinalLp3.Infrastructure.Persistence;
 using TrabalhoFinalLp3.Infrastructure.Persistence.Repositories;
+using TrabalhoFinalLp3.Infrastructure.Randomness;
 
 namespace TrabalhoFinalLp3
 {
@@ -48,7 +49,7 @@ namespace TrabalhoFinalLp3
             pokemonRepository = new SqlPokemonRepository(connectionFactory);
             typeChartRepository = new SqlTypeChartRepository(connectionFactory);
             variables = new Var(battleSession, typeChartRepository);
-            send = new Sender(battleSession, pokemonRepository, typeChartRepository);
+            send = new Sender(battleSession, pokemonRepository, typeChartRepository, new SystemRandomNumberGenerator());
             bat = new Batalha(battleSession, typeChartRepository);
         }
 
@@ -125,7 +126,7 @@ namespace TrabalhoFinalLp3
 
         private void btnOk2_Click(object sender, EventArgs e)
         {
-            RunUiAction(() => send.enviador(this));
+            RunUiAction(() => send.Enviar(this));
         }
 
         private void btnPokedexP1_Click(object sender, EventArgs e)
