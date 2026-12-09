@@ -7,11 +7,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TrabalhoFinalLp3.Domain;
 
 namespace TrabalhoFinalLp3
 {
     class Sender : Var
     {
+        public Sender(BattleSession session) : base(session)
+        {
+        }
+
         public void enviador(Form1 forms)
         {
             DataBaseManager PokeMDF = new DataBaseManager("Pokemon");
@@ -26,6 +31,7 @@ namespace TrabalhoFinalLp3
                 forms.battlemusic.Ctlcontrols.play();
                 forms.battlemusic.settings.setMode("loop", true);
                 DataTable pok1 = PokeMDF.ConsultarBanco($"SELECT * FROM Pokemon WHERE Nome='{forms.PokeBoxP1.Text}'");
+                PreencherPokemon(Session.Player1.Pokemon, pok1.Rows[0]);
                 forms.Tipo1PokP1.Text = pok1.Rows[0]["Tipo"].ToString();
                 if (pok1.Rows[0]["Tipo2"].ToString() != null)
                     forms.Tipo2PokP1.Text = pok1.Rows[0]["Tipo2"].ToString();
@@ -55,6 +61,7 @@ namespace TrabalhoFinalLp3
                 AttBarrasP1(100, 100, forms);
 
                 DataTable pok2 = PokeMDF.ConsultarBanco($"SELECT * FROM Pokemon WHERE Nome='{forms.PokeBoxP2.Text}'");
+                PreencherPokemon(Session.Player2.Pokemon, pok2.Rows[0]);
                 forms.Tipo1PokP2.Text = pok2.Rows[0]["Tipo"].ToString();
                 if (pok2.Rows[0]["Tipo2"].ToString() != null)
                     forms.Tipo2PokP2.Text = pok2.Rows[0]["Tipo2"].ToString();
@@ -83,6 +90,7 @@ namespace TrabalhoFinalLp3
                 AttBarrasP2(100, 100, forms);
 
                 DataTable hab1p1 = PokeMDF.ConsultarBanco($"SELECT * FROM Habilidades WHERE Nome='{forms.Skill1P1.Text}'");
+                PreencherHabilidade(Session.Player1.Moves[0], hab1p1.Rows[0]);
                 forms.TipoS1P1.Text = hab1p1.Rows[0]["Tipo"].ToString();
                 forms.PoderS1P1.Text = hab1p1.Rows[0]["Poder"].ToString();
                 forms.AcertoS1P1.Text = hab1p1.Rows[0]["Acerto"].ToString();
@@ -101,6 +109,7 @@ namespace TrabalhoFinalLp3
                 }
 
                 DataTable hab2p1 = PokeMDF.ConsultarBanco($"SELECT * FROM Habilidades WHERE Nome='{forms.Skill2P1.Text}'");
+                PreencherHabilidade(Session.Player1.Moves[1], hab2p1.Rows[0]);
                 forms.TipoS2P1.Text = hab2p1.Rows[0]["Tipo"].ToString();
                 forms.PoderS2P1.Text = hab2p1.Rows[0]["Poder"].ToString();
                 forms.AcertoS2P1.Text = hab2p1.Rows[0]["Acerto"].ToString();
@@ -119,6 +128,7 @@ namespace TrabalhoFinalLp3
                 }
 
                 DataTable hab3p1 = PokeMDF.ConsultarBanco($"SELECT * FROM Habilidades WHERE Nome='{forms.Skill3P1.Text}'");
+                PreencherHabilidade(Session.Player1.Moves[2], hab3p1.Rows[0]);
                 forms.TipoS3P1.Text = hab3p1.Rows[0]["Tipo"].ToString();
                 forms.PoderS3P1.Text = hab3p1.Rows[0]["Poder"].ToString();
                 forms.AcertoS3P1.Text = hab3p1.Rows[0]["Acerto"].ToString();
@@ -137,6 +147,7 @@ namespace TrabalhoFinalLp3
                 }
 
                 DataTable hab4p1 = PokeMDF.ConsultarBanco($"SELECT * FROM Habilidades WHERE Nome='{forms.Skill4P1.Text}'");
+                PreencherHabilidade(Session.Player1.Moves[3], hab4p1.Rows[0]);
                 forms.TipoS4P1.Text = hab4p1.Rows[0]["Tipo"].ToString();
                 forms.PoderS4P1.Text = hab4p1.Rows[0]["Poder"].ToString();
                 forms.AcertoS4P1.Text = hab4p1.Rows[0]["Acerto"].ToString();
@@ -155,6 +166,7 @@ namespace TrabalhoFinalLp3
                 }
 
                 DataTable hab1p2 = PokeMDF.ConsultarBanco($"SELECT * FROM Habilidades WHERE Nome='{forms.Skill1P2.Text}'");
+                PreencherHabilidade(Session.Player2.Moves[0], hab1p2.Rows[0]);
                 forms.TipoS1P2.Text = hab1p2.Rows[0]["Tipo"].ToString();
                 forms.PoderS1P2.Text = hab1p2.Rows[0]["Poder"].ToString();
                 forms.AcertoS1P2.Text = hab1p2.Rows[0]["Acerto"].ToString();
@@ -173,6 +185,7 @@ namespace TrabalhoFinalLp3
                 }
 
                 DataTable hab2p2 = PokeMDF.ConsultarBanco($"SELECT * FROM Habilidades WHERE Nome='{forms.Skill2P2.Text}'");
+                PreencherHabilidade(Session.Player2.Moves[1], hab2p2.Rows[0]);
                 forms.TipoS2P2.Text = hab2p2.Rows[0]["Tipo"].ToString();
                 forms.PoderS2P2.Text = hab2p2.Rows[0]["Poder"].ToString();
                 forms.AcertoS2P2.Text = hab2p2.Rows[0]["Acerto"].ToString();
@@ -191,6 +204,7 @@ namespace TrabalhoFinalLp3
                 }
 
                 DataTable hab3p2 = PokeMDF.ConsultarBanco($"SELECT * FROM Habilidades WHERE Nome='{forms.Skill3P2.Text}'");
+                PreencherHabilidade(Session.Player2.Moves[2], hab3p2.Rows[0]);
                 forms.TipoS3P2.Text = hab3p2.Rows[0]["Tipo"].ToString();
                 forms.PoderS3P2.Text = hab3p2.Rows[0]["Poder"].ToString();
                 forms.AcertoS3P2.Text = hab3p2.Rows[0]["Acerto"].ToString();
@@ -209,6 +223,7 @@ namespace TrabalhoFinalLp3
                 }
 
                 DataTable hab4p2 = PokeMDF.ConsultarBanco($"SELECT * FROM Habilidades WHERE Nome='{forms.Skill4P2.Text}'");
+                PreencherHabilidade(Session.Player2.Moves[3], hab4p2.Rows[0]);
                 forms.TipoS4P2.Text = hab4p2.Rows[0]["Tipo"].ToString();
                 forms.PoderS4P2.Text = hab4p2.Rows[0]["Poder"].ToString();
                 forms.AcertoS4P2.Text = hab4p2.Rows[0]["Acerto"].ToString();
@@ -276,6 +291,41 @@ namespace TrabalhoFinalLp3
                 catch { forms.BattleImgP2.Image = null; }
             }
         }
+
+        private static void PreencherPokemon(Pokemon pokemon, DataRow row)
+        {
+            pokemon.Id = Convert.ToInt32(row["ID"]);
+            pokemon.Name = row["Nome"].ToString();
+            pokemon.PrimaryType = row["Tipo"].ToString();
+            pokemon.SecondaryType = row["Tipo2"].ToString();
+            pokemon.ImagePath = row["Foto"].ToString();
+            pokemon.CryPath = row["Audio"].ToString();
+            pokemon.BaseHp = Convert.ToInt32(row["Vida"]);
+            pokemon.BasePhysicalAttack = Convert.ToInt32(row["Dano"]);
+            pokemon.BaseSpecialAttack = Convert.ToInt32(row["DanoSp"]);
+            pokemon.BasePhysicalDefense = Convert.ToInt32(row["Defesa"]);
+            pokemon.BaseSpecialDefense = Convert.ToInt32(row["DefesaSp"]);
+            pokemon.BaseSpeed = Convert.ToInt32(row["Velocidade"]);
+        }
+
+        private static void PreencherHabilidade(Move move, DataRow row)
+        {
+            move.Name = row["Nome"].ToString();
+            move.Type = row["Tipo"].ToString();
+            move.ImagePath = row["Foto"].ToString();
+            move.Category = Convert.ToInt32(row["Categoria"]);
+            move.Power = Convert.ToInt32(row["Poder"]);
+            move.Accuracy = Convert.ToInt32(row["Acerto"]);
+            move.Priority = Convert.ToInt32(row["Prioridade"]);
+            move.MaximumUses = Convert.ToInt32(row["Quantidade"]);
+            move.RemainingUses = move.MaximumUses;
+            if (move.Category == 0)
+            {
+                move.Effect = row["Efeito"].ToString();
+                move.EffectMagnitude = row["EfetividadeEfeito"].ToString();
+            }
+        }
+
         public void MudandoPok(ComboBox player, ComboBox s1, ComboBox s2, ComboBox s3, ComboBox s4, PictureBox imagee)
         {
             DataBaseManager PokeMDF = new DataBaseManager("Pokemon");

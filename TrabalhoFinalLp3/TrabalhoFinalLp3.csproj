@@ -65,6 +65,10 @@
       <Project>{63A1C7E6-CA66-484C-9994-A67F84C9133B}</Project>
       <Name>TrabalhoFinalLp3.Application</Name>
     </ProjectReference>
+    <ProjectReference Include="..\TrabalhoFinalLp3.Domain\TrabalhoFinalLp3.Domain.csproj">
+      <Project>{55A73915-8168-4ADE-853D-257B1F16D74E}</Project>
+      <Name>TrabalhoFinalLp3.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\TrabalhoFinalLp3.Infrastructure\TrabalhoFinalLp3.Infrastructure.csproj">
       <Project>{C040A502-68E0-4724-B0A0-04A165D0200D}</Project>
       <Name>TrabalhoFinalLp3.Infrastructure</Name>

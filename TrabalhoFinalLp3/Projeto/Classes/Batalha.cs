@@ -6,11 +6,16 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Drawing;
 using System.Windows.Forms;
+using TrabalhoFinalLp3.Domain;
 
 namespace TrabalhoFinalLp3
 {
     class Batalha : Var
     {
+        public Batalha(BattleSession session) : base(session)
+        {
+        }
+
         public async void batalhar(Form1 forms)
         {
             Random random = new Random();

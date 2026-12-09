@@ -7,23 +7,95 @@ using System.Drawing;
 using System.Data;
 using System.IO;
 using System.Windows.Forms;
+using TrabalhoFinalLp3.Domain;
 
 namespace TrabalhoFinalLp3
 {
     class Var
     {
+        protected readonly BattleSession Session;
 
-        public static int S1P1CAT, S2P1CAT, S3P1CAT, S4P1CAT, S1P2CAT, S2P2CAT, S3P2CAT, S4P2CAT, P1IV, P2IV;
-        public static string P1FOTO, P2FOTO, P1SOUND, P2SOUND;
-        public static string S1P1FOTO, S1P1NOME, S2P1FOTO, S2P1NOME, S3P1FOTO, S3P1NOME, S4P1FOTO, S4P1NOME;
-        public static string S1P2FOTO, S1P2NOME, S2P2FOTO, S2P2NOME, S3P2FOTO, S3P2NOME, S4P2FOTO, S4P2NOME;
-        public static string S1P1Efeito, S1P1Efetividade, S1P2Efeito, S1P2Efetividade, S2P1Efeito, S2P1Efetividade, S2P2Efeito, S2P2Efetividade;
-        public static string S3P1Efeito, S3P1Efetividade, S3P2Efeito, S3P2Efetividade, S4P1Efeito, S4P1Efetividade, S4P2Efeito, S4P2Efetividade;
-        public static int acaop1, acaop2, turno = 1;
-        public static int p1slpturn = 0, p2slpturn = 0;
-        public static int atk1 = 0, atk2 = 0, def1 = 0, def2 = 0;
-        public static int Burnp1 = 0, Burnp2 = 0, ParalyseP1 = 0, ParalyseP2 = 0, SleepP1 = 0, SleepP2 = 0;
-        public static decimal P1HPMax, P2HPMax, P1HPAtual, P2HPAtual;
+        public Var(BattleSession session)
+        {
+            Session = session;
+        }
+
+        private Move MoveAt(PlayerBattleState player, int slot)
+        {
+            return player.Moves[slot - 1];
+        }
+
+        protected int S1P1CAT { get { return MoveAt(Session.Player1, 1).Category; } set { MoveAt(Session.Player1, 1).Category = value; } }
+        protected int S2P1CAT { get { return MoveAt(Session.Player1, 2).Category; } set { MoveAt(Session.Player1, 2).Category = value; } }
+        protected int S3P1CAT { get { return MoveAt(Session.Player1, 3).Category; } set { MoveAt(Session.Player1, 3).Category = value; } }
+        protected int S4P1CAT { get { return MoveAt(Session.Player1, 4).Category; } set { MoveAt(Session.Player1, 4).Category = value; } }
+        protected int S1P2CAT { get { return MoveAt(Session.Player2, 1).Category; } set { MoveAt(Session.Player2, 1).Category = value; } }
+        protected int S2P2CAT { get { return MoveAt(Session.Player2, 2).Category; } set { MoveAt(Session.Player2, 2).Category = value; } }
+        protected int S3P2CAT { get { return MoveAt(Session.Player2, 3).Category; } set { MoveAt(Session.Player2, 3).Category = value; } }
+        protected int S4P2CAT { get { return MoveAt(Session.Player2, 4).Category; } set { MoveAt(Session.Player2, 4).Category = value; } }
+
+        protected string P1FOTO { get { return Session.Player1.Pokemon.ImagePath; } set { Session.Player1.Pokemon.ImagePath = value; } }
+        protected string P2FOTO { get { return Session.Player2.Pokemon.ImagePath; } set { Session.Player2.Pokemon.ImagePath = value; } }
+        protected string P1SOUND { get { return Session.Player1.Pokemon.CryPath; } set { Session.Player1.Pokemon.CryPath = value; } }
+        protected string P2SOUND { get { return Session.Player2.Pokemon.CryPath; } set { Session.Player2.Pokemon.CryPath = value; } }
+
+        protected string S1P1FOTO { get { return MoveAt(Session.Player1, 1).ImagePath; } set { MoveAt(Session.Player1, 1).ImagePath = value; } }
+        protected string S2P1FOTO { get { return MoveAt(Session.Player1, 2).ImagePath; } set { MoveAt(Session.Player1, 2).ImagePath = value; } }
+        protected string S3P1FOTO { get { return MoveAt(Session.Player1, 3).ImagePath; } set { MoveAt(Session.Player1, 3).ImagePath = value; } }
+        protected string S4P1FOTO { get { return MoveAt(Session.Player1, 4).ImagePath; } set { MoveAt(Session.Player1, 4).ImagePath = value; } }
+        protected string S1P2FOTO { get { return MoveAt(Session.Player2, 1).ImagePath; } set { MoveAt(Session.Player2, 1).ImagePath = value; } }
+        protected string S2P2FOTO { get { return MoveAt(Session.Player2, 2).ImagePath; } set { MoveAt(Session.Player2, 2).ImagePath = value; } }
+        protected string S3P2FOTO { get { return MoveAt(Session.Player2, 3).ImagePath; } set { MoveAt(Session.Player2, 3).ImagePath = value; } }
+        protected string S4P2FOTO { get { return MoveAt(Session.Player2, 4).ImagePath; } set { MoveAt(Session.Player2, 4).ImagePath = value; } }
+
+        protected string S1P1NOME { get { return MoveAt(Session.Player1, 1).Name; } set { MoveAt(Session.Player1, 1).Name = value; } }
+        protected string S2P1NOME { get { return MoveAt(Session.Player1, 2).Name; } set { MoveAt(Session.Player1, 2).Name = value; } }
+        protected string S3P1NOME { get { return MoveAt(Session.Player1, 3).Name; } set { MoveAt(Session.Player1, 3).Name = value; } }
+        protected string S4P1NOME { get { return MoveAt(Session.Player1, 4).Name; } set { MoveAt(Session.Player1, 4).Name = value; } }
+        protected string S1P2NOME { get { return MoveAt(Session.Player2, 1).Name; } set { MoveAt(Session.Player2, 1).Name = value; } }
+        protected string S2P2NOME { get { return MoveAt(Session.Player2, 2).Name; } set { MoveAt(Session.Player2, 2).Name = value; } }
+        protected string S3P2NOME { get { return MoveAt(Session.Player2, 3).Name; } set { MoveAt(Session.Player2, 3).Name = value; } }
+        protected string S4P2NOME { get { return MoveAt(Session.Player2, 4).Name; } set { MoveAt(Session.Player2, 4).Name = value; } }
+
+        protected string S1P1Efeito { get { return MoveAt(Session.Player1, 1).Effect; } set { MoveAt(Session.Player1, 1).Effect = value; } }
+        protected string S2P1Efeito { get { return MoveAt(Session.Player1, 2).Effect; } set { MoveAt(Session.Player1, 2).Effect = value; } }
+        protected string S3P1Efeito { get { return MoveAt(Session.Player1, 3).Effect; } set { MoveAt(Session.Player1, 3).Effect = value; } }
+        protected string S4P1Efeito { get { return MoveAt(Session.Player1, 4).Effect; } set { MoveAt(Session.Player1, 4).Effect = value; } }
+        protected string S1P2Efeito { get { return MoveAt(Session.Player2, 1).Effect; } set { MoveAt(Session.Player2, 1).Effect = value; } }
+        protected string S2P2Efeito { get { return MoveAt(Session.Player2, 2).Effect; } set { MoveAt(Session.Player2, 2).Effect = value; } }
+        protected string S3P2Efeito { get { return MoveAt(Session.Player2, 3).Effect; } set { MoveAt(Session.Player2, 3).Effect = value; } }
+        protected string S4P2Efeito { get { return MoveAt(Session.Player2, 4).Effect; } set { MoveAt(Session.Player2, 4).Effect = value; } }
+
+        protected string S1P1Efetividade { get { return MoveAt(Session.Player1, 1).EffectMagnitude; } set { MoveAt(Session.Player1, 1).EffectMagnitude = value; } }
+        protected string S2P1Efetividade { get { return MoveAt(Session.Player1, 2).EffectMagnitude; } set { MoveAt(Session.Player1, 2).EffectMagnitude = value; } }
+        protected string S3P1Efetividade { get { return MoveAt(Session.Player1, 3).EffectMagnitude; } set { MoveAt(Session.Player1, 3).EffectMagnitude = value; } }
+        protected string S4P1Efetividade { get { return MoveAt(Session.Player1, 4).EffectMagnitude; } set { MoveAt(Session.Player1, 4).EffectMagnitude = value; } }
+        protected string S1P2Efetividade { get { return MoveAt(Session.Player2, 1).EffectMagnitude; } set { MoveAt(Session.Player2, 1).EffectMagnitude = value; } }
+        protected string S2P2Efetividade { get { return MoveAt(Session.Player2, 2).EffectMagnitude; } set { MoveAt(Session.Player2, 2).EffectMagnitude = value; } }
+        protected string S3P2Efetividade { get { return MoveAt(Session.Player2, 3).EffectMagnitude; } set { MoveAt(Session.Player2, 3).EffectMagnitude = value; } }
+        protected string S4P2Efetividade { get { return MoveAt(Session.Player2, 4).EffectMagnitude; } set { MoveAt(Session.Player2, 4).EffectMagnitude = value; } }
+
+        protected int P1IV { get { return Session.Player1.IndividualValue; } set { Session.Player1.IndividualValue = value; } }
+        protected int P2IV { get { return Session.Player2.IndividualValue; } set { Session.Player2.IndividualValue = value; } }
+        protected int acaop1 { get { return Session.Player1SelectedMove; } set { Session.Player1SelectedMove = value; } }
+        protected int acaop2 { get { return Session.Player2SelectedMove; } set { Session.Player2SelectedMove = value; } }
+        protected int turno { get { return Session.Turn; } set { Session.Turn = value; } }
+        protected int p1slpturn { get { return Session.Player1.SleepTurnsRemaining; } set { Session.Player1.SleepTurnsRemaining = value; } }
+        protected int p2slpturn { get { return Session.Player2.SleepTurnsRemaining; } set { Session.Player2.SleepTurnsRemaining = value; } }
+        protected int atk1 { get { return Session.Player1.AttackStage; } set { Session.Player1.AttackStage = value; } }
+        protected int atk2 { get { return Session.Player2.AttackStage; } set { Session.Player2.AttackStage = value; } }
+        protected int def1 { get { return Session.Player1.DefenseStage; } set { Session.Player1.DefenseStage = value; } }
+        protected int def2 { get { return Session.Player2.DefenseStage; } set { Session.Player2.DefenseStage = value; } }
+        protected int Burnp1 { get { return Session.Player1.IsBurned ? 1 : 0; } set { Session.Player1.IsBurned = value == 1; } }
+        protected int Burnp2 { get { return Session.Player2.IsBurned ? 1 : 0; } set { Session.Player2.IsBurned = value == 1; } }
+        protected int ParalyseP1 { get { return Session.Player1.IsParalyzed ? 1 : 0; } set { Session.Player1.IsParalyzed = value == 1; } }
+        protected int ParalyseP2 { get { return Session.Player2.IsParalyzed ? 1 : 0; } set { Session.Player2.IsParalyzed = value == 1; } }
+        protected int SleepP1 { get { return Session.Player1.IsSleeping ? 1 : 0; } set { Session.Player1.IsSleeping = value == 1; } }
+        protected int SleepP2 { get { return Session.Player2.IsSleeping ? 1 : 0; } set { Session.Player2.IsSleeping = value == 1; } }
+        protected decimal P1HPMax { get { return Session.Player1.MaximumHp; } set { Session.Player1.MaximumHp = value; } }
+        protected decimal P2HPMax { get { return Session.Player2.MaximumHp; } set { Session.Player2.MaximumHp = value; } }
+        protected decimal P1HPAtual { get { return Session.Player1.CurrentHp; } set { Session.Player1.CurrentHp = value; } }
+        protected decimal P2HPAtual { get { return Session.Player2.CurrentHp; } set { Session.Player2.CurrentHp = value; } }
 
         public void actiongetter1(int vox)
         {
@@ -95,14 +167,16 @@ namespace TrabalhoFinalLp3
                 return 1;
             else if (prioridadeP1 == prioridadeP2 && VeloP2 > VeloP1)
                 return 2;
-            else
-                return rand.Next(1, 3);
+            int tieBreak = 1;
+            if (prioridadeP1 == prioridadeP2 && VeloP1 == VeloP2)
+                tieBreak = rand.Next(1, 3);
+
+            return BattleRules.DetermineOrder(prioridadeP1, prioridadeP2, VeloP1, VeloP2, tieBreak);
         }
 
         protected void ChangeStatsP1(string efeito, string efetividade, Label acerto, Form1 forms)
         {
             Random random = new Random();
-            decimal a = 2, b = 2;
             if (efeito == "Ataque" && (random.Next(1, 101) <= Convert.ToInt32(acerto.Text))) 
             {
                 if (Convert.ToInt32(efetividade) > 0 && atk1 < 6 && atk1 > -6)
@@ -111,11 +185,7 @@ namespace TrabalhoFinalLp3
                         atk1 += Convert.ToInt32(efetividade);
                     else
                         atk1 = 6;
-                    if (atk1 < 0)
-                        b = atk1 * (-1) + 2;
-                    else if (atk1 > 0)
-                        a = atk1 + 2;
-                    forms.atkbonusP1.Text = (a / b).ToString();
+                    forms.atkbonusP1.Text = BattleRules.CalculateStageModifier(atk1).ToString();
                     forms.battleTXT.Text = "O ataque de " + forms.NomePokeP1.Text + " aumentou";
                 }
                 else if (Convert.ToInt32(efetividade) < 0 && atk2 < 6 && atk2 > -6)
@@ -124,11 +194,7 @@ namespace TrabalhoFinalLp3
                         atk2 += Convert.ToInt32(efetividade);
                     else
                         atk2 = -6;
-                    if (atk2 < 0)
-                        b = atk2 * (-1) + 2;
-                    else if (atk2 > 0)
-                        a = atk2 + 2;
-                    forms.atkbonusP2.Text = (a / b).ToString();
+                    forms.atkbonusP2.Text = BattleRules.CalculateStageModifier(atk2).ToString();
                     forms.battleTXT.Text = "O ataque de " + forms.NomePokeP2.Text + " diminuiu";
                 }
                 else
@@ -143,11 +209,7 @@ namespace TrabalhoFinalLp3
                         def1 += Convert.ToInt32(efetividade);
                     else
                         def1 = 6;
-                    if (def1 < 0)
-                        b = def1 * (-1) + 2;
-                    else if (def1 > 0)
-                        a = def1 + 2;
-                    forms.defbonusP1.Text = (a / b).ToString();
+                    forms.defbonusP1.Text = BattleRules.CalculateStageModifier(def1).ToString();
                     forms.battleTXT.Text = "A defesa de " + forms.NomePokeP1.Text + " aumentou";
                 }
                 else if (Convert.ToInt32(efetividade) < 0 && def2 < 6 && def2 > -6)
@@ -156,11 +218,7 @@ namespace TrabalhoFinalLp3
                         def2 += Convert.ToInt32(efetividade);
                     else
                         def2 = -6;
-                    if (def2 < 0)
-                        b = def2 * (-1) + 2;
-                    else if (def2 > 0)
-                        a = def2 + 2;
-                    forms.defbonusP2.Text = (a / b).ToString();
+                    forms.defbonusP2.Text = BattleRules.CalculateStageModifier(def2).ToString();
                     forms.battleTXT.Text = "A defesa de " + forms.NomePokeP2.Text + " diminuiu";
                 }
             }
@@ -243,7 +301,6 @@ namespace TrabalhoFinalLp3
         protected void ChangeStatsP2(string efeito, string efetividade, Label acerto, Form1 forms) 
         {
             Random rand = new Random();
-            decimal a = 2, b = 2;
             if (efeito == "Ataque" && (rand.Next(1, 101) <= Convert.ToInt32(acerto.Text)))
             {
                 if (Convert.ToInt32(efetividade) > 0 && atk2 < 6 && atk2 > -6)
@@ -252,11 +309,7 @@ namespace TrabalhoFinalLp3
                         atk2 += Convert.ToInt32(efetividade);
                     else
                         atk2 = 6;
-                    if (atk2 < 0)
-                        b = atk2 * (-1) + 2;
-                    else if (atk2 > 0)
-                        a = atk2 + 2;
-                    forms.atkbonusP2.Text = (a / b).ToString();
+                    forms.atkbonusP2.Text = BattleRules.CalculateStageModifier(atk2).ToString();
                     forms.battleTXT.Text = "O ataque de " + forms.NomePokeP2.Text + " aumentou";
                 }
                 else if (Convert.ToInt32(efetividade) < 0 && atk1 < 6 && atk1 > -6)
@@ -265,11 +318,7 @@ namespace TrabalhoFinalLp3
                         atk1 += Convert.ToInt32(efetividade);
                     else
                         atk1 = -6;
-                    if (atk1 < 0)
-                        b = atk1 * (-1) + 2;
-                    else if (atk1 > 0)
-                        a = atk1 + 2;
-                    forms.atkbonusP1.Text = (a / b).ToString();
+                    forms.atkbonusP1.Text = BattleRules.CalculateStageModifier(atk1).ToString();
                     forms.battleTXT.Text = "O ataque de " + forms.NomePokeP1.Text + " diminuiu";
                 }
                 else
@@ -283,11 +332,7 @@ namespace TrabalhoFinalLp3
                         def2 += Convert.ToInt32(efetividade);
                     else
                         def2 = 6;
-                    if (def2 < 0)
-                        b = def2 * (-1) + 2;
-                    else if (def2 > 0)
-                        a = def2 + 2;
-                    forms.defbonusP2.Text = (a / b).ToString();
+                    forms.defbonusP2.Text = BattleRules.CalculateStageModifier(def2).ToString();
                     forms.battleTXT.Text = "A defesa de " + forms.NomePokeP2.Text + " aumentou";
                 }
                 else if (Convert.ToInt32(efetividade) < 0 && def1 < 6 && def1 > -6)
@@ -296,11 +341,7 @@ namespace TrabalhoFinalLp3
                         def1 += Convert.ToInt32(efetividade);
                     else
                         def1 = -6;
-                    if (def1 < 0)
-                        b = def1 * (-1) + 2;
-                    else if (def1 > 0)
-                        a = def1 + 2;
-                    forms.defbonusP1.Text = (a / b).ToString();
+                    forms.defbonusP1.Text = BattleRules.CalculateStageModifier(def1).ToString();
                     forms.battleTXT.Text = "A defesa de " + forms.NomePokeP1.Text + " diminuiu";
                 }
             }
@@ -439,83 +480,40 @@ namespace TrabalhoFinalLp3
         }
         protected void AttStats(double IV, NumericUpDown lvl, Label stats) 
         {
-            double resul;
-            double porcentLVL = 0;
-            if (lvl.Value > 1)
-            {
-                porcentLVL = Convert.ToDouble(stats.Text);
-                porcentLVL *= 0.010 * Convert.ToDouble(lvl.Value);
-            }
-            double porcentIV;
-            if (IV == 0)
-                porcentIV = 0;
-            else if (IV > 0 && IV < 16)
-                porcentIV = Convert.ToDouble(stats.Text) * 0.001 * Convert.ToDouble(lvl.Value);
-            else if (IV > 15 && IV < 26)
-                porcentIV = Convert.ToDouble(stats.Text) * 0.005 * Convert.ToDouble(lvl.Value);
-            else if (IV > 25 && IV < 31)
-                porcentIV = Convert.ToDouble(stats.Text) * 0.01 * Convert.ToDouble(lvl.Value);
-            else
-                porcentIV = Convert.ToDouble(stats.Text) * 0.02 * Convert.ToDouble(lvl.Value); 
-            resul = Convert.ToDouble(stats.Text) + porcentIV + porcentLVL;
-            stats.Text = Convert.ToInt32(resul).ToString();
+            stats.Text = BattleRules.CalculateStat(IV, Convert.ToDouble(lvl.Value), Convert.ToDouble(stats.Text)).ToString();
         }
         protected int AttHP(double IV, NumericUpDown lvl, decimal hp)
         {
-            double resul;
-            double porcentLVL = 0;
-            if (lvl.Value > 1)
-            {
-                porcentLVL = Convert.ToDouble(hp);
-                porcentLVL *= 0.030 * Convert.ToDouble(lvl.Value);
-            }
-            double porcentIV;
-            if (IV == 0)
-                porcentIV = 0;
-            else if (IV > 0 && IV < 16)
-                porcentIV = Convert.ToDouble(hp) * 0.005 * Convert.ToDouble(lvl.Value);
-            else if (IV > 15 && IV < 26)
-                porcentIV = Convert.ToDouble(hp) * 0.01 * Convert.ToDouble(lvl.Value);
-            else if (IV > 25 && IV < 31)
-                porcentIV = Convert.ToDouble(hp) * 0.015 * Convert.ToDouble(lvl.Value);
-            else
-                porcentIV = Convert.ToDouble(hp) * 0.025 * Convert.ToDouble(lvl.Value);
-            resul = Convert.ToDouble(hp) + porcentIV + porcentLVL;
-            return Convert.ToInt32(resul);
+            return BattleRules.CalculateHp(IV, Convert.ToDouble(lvl.Value), hp);
         }
 
         protected decimal Ataque(NumericUpDown lvl, Label tipo1PokeP1, Label tipo2PokeP1, Label tipoHabilidadeP1, Label tipo1PokeP2, Label tipo2PokeP2, Label atackp1, Label defp2, Label podersk, Label atkbonus, Label defbonus, Form1 forms)
         {
-            decimal Stab;
-            decimal atk;
-            decimal def;
-            decimal crit = 1;
             forms.critinv.Text = "0";
-            decimal rand;
-            if (tipoHabilidadeP1.Text == tipo1PokeP1.Text || tipoHabilidadeP1.Text == tipo2PokeP1.Text)
-                Stab = 1.5m;
-            else
-                Stab = 1;
             Random random = new Random();
-            if (random.Next(1, 100) <= 7)
-            {
-                crit = 2;
+            int criticalRoll = random.Next(1, 100);
+            if (criticalRoll <= 7)
                 forms.critinv.Text = "1";
-            }
-            rand = random.Next(85, 101);
-            rand /= 100;
-            decimal lvl1 = lvl.Value;
-            lvl1 = (lvl1 * 2) + 10;
-            lvl1 /= 250;
-            atk = Convert.ToDecimal(atackp1.Text) * Convert.ToDecimal(atkbonus.Text);
-            def = Convert.ToDecimal(defp2.Text) * Convert.ToDecimal(defbonus.Text);
-            decimal formatack = (lvl1 * (atk / def) * Convert.ToDecimal(podersk.Text) + 2) * Stab * (Vantagem(tipoHabilidadeP1, tipo1PokeP2, tipo2PokeP2) * crit) * rand;
-            return formatack;
+            int varianceRoll = random.Next(85, 101);
+            DamageResult result = BattleRules.CalculateDamage(
+                lvl.Value,
+                tipo1PokeP1.Text,
+                tipo2PokeP1.Text,
+                tipoHabilidadeP1.Text,
+                Convert.ToDecimal(atackp1.Text),
+                Convert.ToDecimal(defp2.Text),
+                Convert.ToDecimal(podersk.Text),
+                Convert.ToDecimal(atkbonus.Text),
+                Convert.ToDecimal(defbonus.Text),
+                Vantagem(tipoHabilidadeP1, tipo1PokeP2, tipo2PokeP2),
+                criticalRoll,
+                varianceRoll);
+            return result.Damage;
         }
 
         protected decimal Vantagem(Label tipoHabilidadeP1, Label tipo1PokeP2, Label tipo2PokeP2)
         {
-            int idp1, id1p2, id2p2 = 0, quant=1;
+            int idp1, id1p2, id2p2 = 0;
             DataBaseManager PokeMDF = new DataBaseManager("Pokemon");
             DataTable t1 = PokeMDF.ConsultarBanco($"SELECT ID FROM Tipos WHERE Nome = '{tipoHabilidadeP1.Text}'");
             DataTable t2 = PokeMDF.ConsultarBanco($"SELECT ID FROM Tipos WHERE Nome = '{tipo1PokeP2.Text}'");
@@ -526,21 +524,12 @@ namespace TrabalhoFinalLp3
                 id2p2 = Convert.ToInt32(t3.Rows[0]["ID"]);
             DataTable TestImune = PokeMDF.ConsultarBanco($"SELECT * FROM Nulo WHERE Origem = {idp1} and Destino = {id1p2} or Origem = {idp1} and Destino = {id2p2}");
             if (TestImune.Rows.Count >= 1)
-                return 0;
-            DataTable Desvantagem = PokeMDF.ConsultarBanco($"SELECT * FROM Perde WHERE Origem = {idp1} and Destino = {id1p2} or Origem = {idp1} and Destino = {id2p2}"); 
-            if (Desvantagem.Rows.Count == 1)
-                quant = -1;
-            else if (Desvantagem.Rows.Count > 1)
-                return 0.25m;
+                return BattleRules.CalculateTypeEffectiveness(TestImune.Rows.Count, 0, 0);
+            DataTable Desvantagem = PokeMDF.ConsultarBanco($"SELECT * FROM Perde WHERE Origem = {idp1} and Destino = {id1p2} or Origem = {idp1} and Destino = {id2p2}");
+            if (Desvantagem.Rows.Count > 1)
+                return BattleRules.CalculateTypeEffectiveness(0, Desvantagem.Rows.Count, 0);
             DataTable Vantagem = PokeMDF.ConsultarBanco($"SELECT * FROM Vence WHERE Origem = {idp1} and Destino = {id1p2} or Origem = {idp1} and Destino = {id2p2}");
-            if (Vantagem.Rows.Count == 1)
-                quant += 1;
-            else if (Vantagem.Rows.Count > 1)
-                return 4;
-            if (quant == -1)
-                return 0.5m;
-            else
-                return quant;
+            return BattleRules.CalculateTypeEffectiveness(0, Desvantagem.Rows.Count, Vantagem.Rows.Count);
         }
     }
 }

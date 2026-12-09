@@ -9,14 +9,16 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.IO;
+using TrabalhoFinalLp3.Domain;
 
 namespace TrabalhoFinalLp3
 {
     public partial class Form1 : Form
     {
-        Var variables = new Var();
-        Sender send = new Sender();
-        Batalha bat = new Batalha();
+        private readonly BattleSession battleSession = new BattleSession();
+        Var variables;
+        Sender send;
+        Batalha bat;
         
 
         private void btnbattle_Click(object sender, EventArgs e)
@@ -35,6 +37,9 @@ namespace TrabalhoFinalLp3
         public Form1()
         {
             InitializeComponent();
+            variables = new Var(battleSession);
+            send = new Sender(battleSession);
+            bat = new Batalha(battleSession);
         }
 
         private void btnExit_Click(object sender, EventArgs e)
