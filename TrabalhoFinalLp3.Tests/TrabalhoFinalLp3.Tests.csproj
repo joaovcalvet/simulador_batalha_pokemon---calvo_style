@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>TrabalhoFinalLp3.Tests</RootNamespace>
+    <AssemblyName>TrabalhoFinalLp3.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TrabalhoFinalLp3.Domain\TrabalhoFinalLp3.Domain.csproj" />
+    <ProjectReference Include="..\TrabalhoFinalLp3.Application\TrabalhoFinalLp3.Application.csproj" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+    <PackageReference Include="MSTest" Version="4.5.3" />
+  </ItemGroup>
+</Project>
