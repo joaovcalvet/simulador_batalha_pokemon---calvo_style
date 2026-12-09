@@ -8,16 +8,19 @@ using System.Data;
 using System.IO;
 using System.Windows.Forms;
 using TrabalhoFinalLp3.Domain;
+using TrabalhoFinalLp3.Application.Contracts.Repositories;
 
 namespace TrabalhoFinalLp3
 {
     class Var
     {
         protected readonly BattleSession Session;
+        private readonly ITypeChartRepository typeChartRepository;
 
-        public Var(BattleSession session)
+        public Var(BattleSession session, ITypeChartRepository typeChartRepository)
         {
-            Session = session;
+            Session = session ?? throw new ArgumentNullException(nameof(session));
+            this.typeChartRepository = typeChartRepository ?? throw new ArgumentNullException(nameof(typeChartRepository));
         }
 
         private Move MoveAt(PlayerBattleState player, int slot)
@@ -513,23 +516,13 @@ namespace TrabalhoFinalLp3
 
         protected decimal Vantagem(Label tipoHabilidadeP1, Label tipo1PokeP2, Label tipo2PokeP2)
         {
-            int idp1, id1p2, id2p2 = 0;
-            DataBaseManager PokeMDF = new DataBaseManager("Pokemon");
-            DataTable t1 = PokeMDF.ConsultarBanco($"SELECT ID FROM Tipos WHERE Nome = '{tipoHabilidadeP1.Text}'");
-            DataTable t2 = PokeMDF.ConsultarBanco($"SELECT ID FROM Tipos WHERE Nome = '{tipo1PokeP2.Text}'");
-            DataTable t3 = PokeMDF.ConsultarBanco($"SELECT ID FROM Tipos WHERE Nome = '{tipo2PokeP2.Text}'");
-            idp1 = Convert.ToInt32(t1.Rows[0]["ID"]);
-            id1p2 = Convert.ToInt32(t2.Rows[0]["ID"]);
-            if(t3.Rows.Count>0)
-                id2p2 = Convert.ToInt32(t3.Rows[0]["ID"]);
-            DataTable TestImune = PokeMDF.ConsultarBanco($"SELECT * FROM Nulo WHERE Origem = {idp1} and Destino = {id1p2} or Origem = {idp1} and Destino = {id2p2}");
-            if (TestImune.Rows.Count >= 1)
-                return BattleRules.CalculateTypeEffectiveness(TestImune.Rows.Count, 0, 0);
-            DataTable Desvantagem = PokeMDF.ConsultarBanco($"SELECT * FROM Perde WHERE Origem = {idp1} and Destino = {id1p2} or Origem = {idp1} and Destino = {id2p2}");
-            if (Desvantagem.Rows.Count > 1)
-                return BattleRules.CalculateTypeEffectiveness(0, Desvantagem.Rows.Count, 0);
-            DataTable Vantagem = PokeMDF.ConsultarBanco($"SELECT * FROM Vence WHERE Origem = {idp1} and Destino = {id1p2} or Origem = {idp1} and Destino = {id2p2}");
-            return BattleRules.CalculateTypeEffectiveness(0, Desvantagem.Rows.Count, Vantagem.Rows.Count);
+            var counts = typeChartRepository.GetRelationshipCounts(
+                tipoHabilidadeP1.Text, tipo1PokeP2.Text, tipo2PokeP2.Text);
+            if (counts.ImmunityCount >= 1)
+                return BattleRules.CalculateTypeEffectiveness(counts.ImmunityCount, 0, 0);
+            if (counts.ResistanceCount > 1)
+                return BattleRules.CalculateTypeEffectiveness(0, counts.ResistanceCount, 0);
+            return BattleRules.CalculateTypeEffectiveness(0, counts.ResistanceCount, counts.WeaknessCount);
         }
     }
 }

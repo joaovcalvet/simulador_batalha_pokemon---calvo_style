@@ -8,13 +8,23 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using TrabalhoFinalLp3.Domain;
+using TrabalhoFinalLp3.Application.Contracts.Repositories;
+using TrabalhoFinalLp3.Application.UseCases;
 
 namespace TrabalhoFinalLp3
 {
     class Sender : Var
     {
-        public Sender(BattleSession session) : base(session)
+        private readonly IPokemonRepository pokemonRepository;
+        private readonly GetAvailableMovesUseCase getAvailableMoves;
+        private readonly GetMoveDescriptionUseCase getMoveDescription;
+
+        public Sender(BattleSession session, IPokemonRepository pokemonRepository, ITypeChartRepository typeChartRepository)
+            : base(session, typeChartRepository)
         {
+            this.pokemonRepository = pokemonRepository ?? throw new ArgumentNullException(nameof(pokemonRepository));
+            getAvailableMoves = new GetAvailableMovesUseCase(pokemonRepository);
+            getMoveDescription = new GetMoveDescriptionUseCase(pokemonRepository);
         }
 
         public void enviador(Form1 forms)
@@ -328,39 +338,31 @@ namespace TrabalhoFinalLp3
 
         public void MudandoPok(ComboBox player, ComboBox s1, ComboBox s2, ComboBox s3, ComboBox s4, PictureBox imagee)
         {
-            DataBaseManager PokeMDF = new DataBaseManager("Pokemon");
             s1.Items.Clear();
             s2.Items.Clear();
             s3.Items.Clear();
             s4.Items.Clear();
-            DataTable Tipos = PokeMDF.ConsultarBanco($"SELECT Tipo,Tipo2 FROM Pokemon WHERE Nome='{player.Text}'");
-            string tip = Tipos.Rows[0][0].ToString();
-            string tip2 = Tipos.Rows[0][1].ToString();
-            DataTable Fotos = PokeMDF.ConsultarBanco($"SELECT Foto FROM Pokemon WHERE Nome='{player.Text}'");
-            string fot = Fotos.Rows[0][0].ToString();
-            try{ imagee.Image = Image.FromFile(Directory.GetCurrentDirectory() + @"\Imagens" + fot); }
+            Pokemon pokemon = pokemonRepository.FindByName(player.Text);
+            if (pokemon == null) return;
+            try{ imagee.Image = Image.FromFile(Directory.GetCurrentDirectory() + @"\Imagens" + pokemon.ImagePath); }
             catch { imagee.Image = null; }
-            DataTable ID = PokeMDF.ConsultarBanco($"SELECT ID FROM Pokemon WHERE Nome='{player.Text}'");
-            string id = ID.Rows[0][0].ToString();
-            DataTable Skills = PokeMDF.ConsultarBanco($"SELECT Nome FROM Habilidades WHERE PoksID like '%{id}%' or PoksID like '%{id}' or PoksID like '{id}%' or Tipo='{tip}' or Tipo='{tip2}'");
-            if(Skills.Rows.Count==0)
+            var skills = getAvailableMoves.Execute(player.Text);
+            if(skills.Count==0)
                 MessageBox.Show("esse pokemon não possui skills válidas, escolha outro");
             else
             {
-                for (int i = 0; i < Skills.Rows.Count; i++)
+                foreach (Move skill in skills)
                 {
-                    s1.Items.Add(Skills.Rows[i]["Nome"].ToString());
-                    s2.Items.Add(Skills.Rows[i]["Nome"].ToString());
-                    s3.Items.Add(Skills.Rows[i]["Nome"].ToString());
-                    s4.Items.Add(Skills.Rows[i]["Nome"].ToString());
+                    s1.Items.Add(skill.Name);
+                    s2.Items.Add(skill.Name);
+                    s3.Items.Add(skill.Name);
+                    s4.Items.Add(skill.Name);
                 }
             }
         }
         public void MudandoSkill(ComboBox skill, Label desc)
         {
-            DataBaseManager PokeMDF = new DataBaseManager("Pokemon");
-            DataTable descricao = PokeMDF.ConsultarBanco($"SELECT Descricao FROM Habilidades WHERE Nome='{skill.Text}'");
-            desc.Text = "Descrição: " + descricao.Rows[0][0].ToString();
+            desc.Text = "Descrição: " + getMoveDescription.Execute(skill.Text);
         }
     }
 }

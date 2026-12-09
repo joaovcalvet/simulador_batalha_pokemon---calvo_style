@@ -10,6 +10,10 @@ using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.IO;
 using TrabalhoFinalLp3.Domain;
+using TrabalhoFinalLp3.Application.Contracts.Repositories;
+using TrabalhoFinalLp3.Application.UseCases;
+using TrabalhoFinalLp3.Infrastructure.Persistence;
+using TrabalhoFinalLp3.Infrastructure.Persistence.Repositories;
 
 namespace TrabalhoFinalLp3
 {
@@ -19,6 +23,8 @@ namespace TrabalhoFinalLp3
         Var variables;
         Sender send;
         Batalha bat;
+        private readonly IPokemonRepository pokemonRepository;
+        private readonly ITypeChartRepository typeChartRepository;
         
 
         private void btnbattle_Click(object sender, EventArgs e)
@@ -37,9 +43,12 @@ namespace TrabalhoFinalLp3
         public Form1()
         {
             InitializeComponent();
-            variables = new Var(battleSession);
-            send = new Sender(battleSession);
-            bat = new Batalha(battleSession);
+            var connectionFactory = new LocalDbConnectionFactory();
+            pokemonRepository = new SqlPokemonRepository(connectionFactory);
+            typeChartRepository = new SqlTypeChartRepository(connectionFactory);
+            variables = new Var(battleSession, typeChartRepository);
+            send = new Sender(battleSession, pokemonRepository, typeChartRepository);
+            bat = new Batalha(battleSession, typeChartRepository);
         }
 
         private void btnExit_Click(object sender, EventArgs e)
@@ -140,17 +149,16 @@ namespace TrabalhoFinalLp3
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            DataBaseManager PokeMDF = new DataBaseManager("Pokemon");
-            DataTable Nomes = PokeMDF.ConsultarBanco("SELECT Nome FROM Pokemon");
-            if(Nomes.Rows.Count<=1)
+            var pokemonOptions = new GetPokemonOptionsUseCase(pokemonRepository).Execute();
+            if(pokemonOptions.Count<=1)
             {
                 MessageBox.Show("O banco de dados não possui nenhum pokemon, ou só possui 1, assim não da pra joojar...");
                 this.Close();
             }
-            for(int i=0;i<Nomes.Rows.Count;i++)
+            foreach (var pokemon in pokemonOptions)
             {
-                PokeBoxP1.Items.Add(Nomes.Rows[i]["Nome"]);
-                PokeBoxP2.Items.Add(Nomes.Rows[i]["Nome"]);
+                PokeBoxP1.Items.Add(pokemon.Name);
+                PokeBoxP2.Items.Add(pokemon.Name);
             }
         }
 

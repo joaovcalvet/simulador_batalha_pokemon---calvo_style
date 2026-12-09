@@ -7,12 +7,13 @@ using System.Threading.Tasks;
 using System.Drawing;
 using System.Windows.Forms;
 using TrabalhoFinalLp3.Domain;
+using TrabalhoFinalLp3.Application.Contracts.Repositories;
 
 namespace TrabalhoFinalLp3
 {
     class Batalha : Var
     {
-        public Batalha(BattleSession session) : base(session)
+        public Batalha(BattleSession session, ITypeChartRepository typeChartRepository) : base(session, typeChartRepository)
         {
         }
 
