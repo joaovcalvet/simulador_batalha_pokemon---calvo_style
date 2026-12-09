@@ -16,6 +16,12 @@ namespace TrabalhoFinalLp3.Domain
         public Pokemon Pokemon { get; set; }
         public List<Move> Moves { get; private set; }
         public int IndividualValue { get; set; }
+        public int Level { get; set; }
+        public int PhysicalAttack { get; set; }
+        public int SpecialAttack { get; set; }
+        public int PhysicalDefense { get; set; }
+        public int SpecialDefense { get; set; }
+        public int Speed { get; set; }
         public decimal MaximumHp { get; set; }
         public decimal CurrentHp { get; set; }
         public int AttackStage { get; set; }
